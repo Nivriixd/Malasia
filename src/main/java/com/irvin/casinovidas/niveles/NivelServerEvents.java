@@ -11,6 +11,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.world.entity.Mob;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -37,6 +39,7 @@ public class NivelServerEvents {
     public void onStopped(ServerStoppedEvent e) {
         NivelManager.clearPending();
         NivelEstructuras.limpiar();
+        NivelManager.mobsSinSol = false;
     }
 
     /** Cambio amarillo 11: cancela una parte de los spawns naturales de animales. */
@@ -84,6 +87,19 @@ public class NivelServerEvents {
         return 1;
     }
 
+    @SubscribeEvent
+    public void onEntityTick(EntityTickEvent.Post e) {
+        if (!NivelManager.mobsSinSol) return;
+        if (e.getEntity() instanceof Mob mob
+                && !mob.level().isClientSide
+                && mob.isOnFire()
+                && mob.level().isDay()
+                && mob.level().canSeeSky(mob.blockPosition())
+                && !mob.isInLava()) {
+            mob.clearFire();
+        }
+    }
+    
     private static int estructuraBorrarTodas(CommandSourceStack src) {
         int n = 0;
         for (var r : List.copyOf(NivelEstructurasData.get(src.getServer()).estructuras)) {
