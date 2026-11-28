@@ -7,6 +7,7 @@ import com.irvin.casinovidas.slotmachine.block.ModItems;
 import com.irvin.casinovidas.slotmachine.currency.CoinEvents;
 import com.irvin.casinovidas.slotmachine.currency.CoinItems;
 import com.irvin.casinovidas.vidas.VidasItems;
+import com.irvin.casinovidas.niveles.NivelItems;
 import com.irvin.casinovidas.vidas.server.ServerEvents;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
