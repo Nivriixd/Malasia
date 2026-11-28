@@ -97,12 +97,11 @@ public final class NivelHordas {
 
             p.displayClientMessage(Component.literal("¡Una horda se acerca!")
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
-            for (int i = 0; i < MOBS_POR_JUGADOR * mult; i++) spawnUno(level, p, rnd);
+            for (int i = 0; i < MOBS_POR_JUGADOR * mult; i++) spawnUno(level, p, rnd, elegirTipo(rnd), true);
         }
     }
 
-    private static void spawnUno(ServerLevel level, ServerPlayer p, RandomSource rnd) {
-        EntityType<?> type = elegirTipo(rnd);
+    public static void spawnUno(ServerLevel level, ServerPlayer p, RandomSource rnd, EntityType<?> type, boolean perseguir) {
         if (type == null) return;
 
         double ang = rnd.nextDouble() * Math.PI * 2;
