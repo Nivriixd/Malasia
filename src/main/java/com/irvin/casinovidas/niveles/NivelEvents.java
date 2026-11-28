@@ -78,7 +78,12 @@ public final class NivelEvents {
                 NivelHordas::iniciarNocheEterna, NivelHordas::tick);
         add(NivelColor.ROJO, 3, "Sol", "Todos los mobs no les afecta el sol.",
                 s -> NivelManager.mobsSinSol = true, s -> NivelManager.mobsSinSol = true);
-        // 4, 7: pendientes
+                add(NivelColor.ROJO, 4, "CANON",
+                "Ahora el sol hace daño, así que hay un nuevo item necesario \"Bloqueador solar\" en la tienda, por tan solo 15 monedas.\n\n"
+                        + "Creepers eléctricos son más comunes.\n\n"
+                        + "Los botones hacen casi instakill.\n\n"
+                        + "Aumenta la vida de los jugadores.",
+                NivelCanon::activarCambio4, NivelCanon::tick4);
         add(NivelColor.ROJO, 5, "Horda", "HORDA DE MOBS! Ahora la horda es doble.",
                 NivelHordas::oleada, null);
         add(NivelColor.ROJO, 6, "Día", "Los mobs pueden spawnear en el día.",
