@@ -15,6 +15,9 @@ public final class NivelItems {
     public static final DeferredHolder<Item, Item> BLOQUEADOR_SOLAR = ITEMS.register("bloqueador_solar",
             () -> new BloqueadorSolarItem(new Item.Properties().stacksTo(16)));
 
+    public static final DeferredHolder<Item, Item> PASTILLA = ITEMS.register("pastilla",
+            () -> new PastillaItem(new Item.Properties().stacksTo(64)));
+    
     public static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(BLOQUEADOR_SOLAR.get());
