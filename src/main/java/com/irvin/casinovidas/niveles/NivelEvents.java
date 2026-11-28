@@ -89,6 +89,14 @@ public final class NivelEvents {
         add(NivelColor.ROJO, 6, "Día", "Los mobs pueden spawnear en el día.",
                 s -> { NivelHordas.amanecer(s); NivelManager.mobsDeDia = true; },
                 s -> NivelManager.mobsDeDia = true);
+        add(NivelColor.ROJO, 7, "CANON 2",
+                "El agua hace daño.\n\n"
+                        + "Aparición de mobs de cualquier dimensión en el overworld.\n\n"
+                        + "Las puertas hacen daño.\n\n"
+                        + "Necesitas pastillas para sobrevivir, de lo contrario verás más oscuro si pasan más de 20 minutos sin consumir una.\n\n"
+                        + "Mirar el sol da casi instakill.\n\n"
+                        + "Aparición aleatoria de un rayo a cualquier jugador.",
+                NivelCanon2::tick7, NivelCanon2::tick7);
         msg(NivelColor.ROJO, 8, "EVENTO", "Exploración grupal. Asterion abrirá su portal para poder terminar la dimensión. Reunirse todos donde entre todos se decida el lugar de aparición.");
         msg(NivelColor.ROJO, 9, "MISIÓN", "Busquen lo más resistente que tengan Y si pueden lleven respaldo. En todo el overworld, en algún lado hay una estructura con un cofre que marca un tesoro. Encuentra el tesoro para ir y desbloquear la última dimensión.");
         msg(NivelColor.ROJO, 10, "MISIÓN", "Encuentra DOPHINE para terminar todo. Al encontrarlo deben reunirse todos en el punto de salida; si alguno no tiene el logro final no podrán acabar el server.");
