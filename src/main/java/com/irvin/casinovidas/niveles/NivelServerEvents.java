@@ -10,6 +10,12 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -126,6 +132,29 @@ public class NivelServerEvents {
                 && !mob.isInLava()) {
             mob.clearFire();
         }
+    }
+
+    /** Cambio rojo 4: más creepers eléctricos. */
+    @SubscribeEvent
+    public void onJoinLevel(EntityJoinLevelEvent e) {
+        if (!NivelCanon.creeperElectrico || e.getLevel().isClientSide() || e.loadedFromDisk()) return;
+        if (e.getEntity() instanceof Creeper c && !c.isPowered()
+                && c.getRandom().nextFloat() < NivelCanon.PROB_CREEPER_ELECTRICO) {
+            CompoundTag tag = c.saveWithoutId(new CompoundTag());
+            tag.putBoolean("powered", true);
+            c.load(tag);
+        }
+    }
+
+    /** Cambio rojo 4: los botones casi matan. */
+    @SubscribeEvent
+    public void onRightClickBlock(PlayerInteractEvent.RightClickBlock e) {
+        if (!NivelCanon.botonesLetales || e.getLevel().isClientSide()) return;
+        if (e.getHand() != InteractionHand.MAIN_HAND) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.isCreative() || p.isSpectator()) return;
+        if (!(e.getLevel().getBlockState(e.getPos()).getBlock() instanceof ButtonBlock)) return;
+
+        p.hurt(p.damageSources().magic(), p.getMaxHealth() * NivelCanon.DANO_BOTON);
     }
     
     private static int estructuraBorrarTodas(CommandSourceStack src) {
