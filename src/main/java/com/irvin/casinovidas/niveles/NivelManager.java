@@ -18,6 +18,8 @@ public final class NivelManager {
 
         /** Cambio rojo 3: los mobs no se queman con el sol. */
     public static volatile boolean mobsSinSol = false;
+        /** Cambio rojo 6: los monstruos también aparecen de día. */
+    public static volatile boolean mobsDeDia = false;
     
     private record Pending(long runAt, NivelEvents.Def def) {}
 
