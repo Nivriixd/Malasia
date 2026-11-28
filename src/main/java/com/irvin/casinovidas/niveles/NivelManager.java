@@ -16,6 +16,9 @@ public final class NivelManager {
     /** Ticks que pasan entre mostrar el círculo y aplicar el cambio (50 = 2.5 s, cuando el círculo se queda en su color). */
     private static final int DELAY_TICKS = 50;
 
+        /** Cambio rojo 3: los mobs no se queman con el sol. */
+    public static volatile boolean mobsSinSol = false;
+    
     private record Pending(long runAt, NivelEvents.Def def) {}
 
     private static final List<Pending> PENDING = new ArrayList<>();
