@@ -1,5 +1,5 @@
 {
-  "item.casinovidas.coin": "Moneda del Casino",
+  "item.casinovidas.coin": "Moneda",
   "slots.gui.stop": "Parar",
   "slots.gui.spin": "¡Girar!",
   "slots.gui.not_configured": "Sin configurar",
@@ -26,4 +26,5 @@
   "message.casinovidas.balance": "Balance: %s monedas"
   "key.casinovidas.fuerza": "Activar/desactivar fuerza",
   "key.categories.casinovidas": "Casino Vidas"
+  "item.casinovidas.pastilla": "Pastilla",
 }
