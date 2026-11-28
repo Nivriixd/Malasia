@@ -92,6 +92,28 @@ public class NivelServerEvents {
         return 1;
     }
 
+    /** Cambio rojo 6: los monstruos también pueden aparecer de día. */
+    @SubscribeEvent
+    public void onSpawnCheck(MobSpawnEvent.PositionCheck e) {
+        if (!NivelManager.mobsDeDia) return;
+        if (e.getSpawnType() != MobSpawnType.NATURAL) return;
+
+        Mob mob = e.getEntity();
+        if (mob.getType().getCategory() != MobCategory.MONSTER) return;
+
+        ServerLevelAccessor level = e.getLevel();
+        if (level.getDifficulty() == Difficulty.PEACEFUL) return;
+        if (!level.getLevel().isDay()) return;
+
+        BlockPos pos = mob.blockPosition();
+        if (level.getBrightness(LightLayer.BLOCK, pos) > 7) return;
+
+        BlockPos below = pos.below();
+        if (!level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) return;
+
+        e.setResult(MobSpawnEvent.PositionCheck.Result.SUCCEED);
+    }
+    
     @SubscribeEvent
     public void onEntityTick(EntityTickEvent.Post e) {
         if (!NivelManager.mobsSinSol) return;
