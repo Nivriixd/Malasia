@@ -24,6 +24,8 @@ public class CasinoVidasMod {
 
         VidasItems.ITEMS.register(modBus);
         modBus.addListener(VidasItems::addToCreativeTab);
+        NivelItems.ITEMS.register(modBus);
+        modBus.addListener(NivelItems::addToCreativeTab);
         NeoForge.EVENT_BUS.register(new ServerEvents());
         NeoForge.EVENT_BUS.register(new NivelServerEvents());
 
