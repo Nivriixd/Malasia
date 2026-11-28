@@ -21,6 +21,7 @@ public final class NivelItems {
     public static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(BLOQUEADOR_SOLAR.get());
+            event.accept(PASTILLA.get());
         }
     }
 }
