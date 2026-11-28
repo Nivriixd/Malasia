@@ -13,6 +13,8 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -53,6 +55,7 @@ public class NivelServerEvents {
         NivelManager.mobsSinSol = false;
         NivelManager.mobsDeDia = false;
         NivelCanon.reset();
+        NivelCanon2.reset();
     }
 
     /** Cambio amarillo 11: cancela una parte de los spawns naturales de animales. */
@@ -70,6 +73,19 @@ public class NivelServerEvents {
         String c = NivelEstructuras.aparecerAleatoria(src.getServer(), NivelEstructuras.OVERWORLD, id);
         src.sendSuccess(() -> Component.literal("Estructura " + id + " generándose en " + c), true);
         return 1;
+    }
+
+    /** Cambio rojo 7: las puertas hacen daño. */
+    @SubscribeEvent
+    public void onRightClickDoor(PlayerInteractEvent.RightClickBlock e) {
+        if (!NivelCanon2.puertasLetales || e.getLevel().isClientSide()) return;
+        if (e.getHand() != InteractionHand.MAIN_HAND) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.isCreative() || p.isSpectator()) return;
+
+        BlockState st = e.getLevel().getBlockState(e.getPos());
+        if (!(st.getBlock() instanceof DoorBlock door) || !door.type().canOpenByHand()) return;
+
+        p.hurt(p.damageSources().magic(), NivelCanon2.DANO_PUERTA);
     }
 
     private static int estructuraLista(CommandSourceStack src) {
