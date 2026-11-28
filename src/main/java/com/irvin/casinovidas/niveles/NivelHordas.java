@@ -126,7 +126,7 @@ public final class NivelHordas {
         }
 
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null);
-        mob.setTarget(p);
+        if (perseguir) mob.setTarget(p);
         level.addFreshEntityWithPassengers(mob);
     }
 
