@@ -6,7 +6,7 @@
   "slots.gui.you_won": "You won!",
   "slots.gui.you_lost": "You lost!",
   "slots.gui.prizes": "Prizes",
-  "item.casinovidas.coin": "Casino Coin",
+  "item.casinovidas.coin": "Coin",
   "slots.gui.not_enough_coins": "Not enough coins!",
   "slots.gui.coins": "%s coins",
   "message.slotmachinemod.coins_added": "+%s coins",
@@ -25,4 +25,5 @@
   "message.casinovidas.balance": "Balance: %s coins"
   "key.casinovidas.fuerza": "Toggle strength",
   "key.categories.casinovidas": "Casino Vidas"
+  "item.casinovidas.pastilla": "Pill",
 }
