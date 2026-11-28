@@ -24,6 +24,11 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
+import net.minecraft.core.Direction;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 
 import java.util.Set;
 
