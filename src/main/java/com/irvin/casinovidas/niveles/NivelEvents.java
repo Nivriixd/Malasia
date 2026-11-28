@@ -2,6 +2,7 @@ package com.irvin.casinovidas.niveles;
 
 import net.minecraft.server.MinecraftServer;
 
+import net.minecraft.world.Difficulty;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -69,6 +70,17 @@ public final class NivelEvents {
         msg(NivelColor.AMARILLO, 11, "Animales", "Los animales empiezan a ser escasos.");
         msg(NivelColor.AMARILLO, 12, "TAREA ESPECIAL!", "Encuentra un loro/perico y domestícalo para obtener tu recompensa. (100 monedas).");
         msg(NivelColor.AMARILLO, 13, "Aviso!", "Hoy no hay tarea, solo una misión. Están a punto de dar el último paso para acabar el server. Buena suerte con lo que hay allá adentro.");
+
+                // ---------- ROJO (difícil) ----------
+        add(NivelColor.ROJO, 1, "Dificultad", "Dificultad aumentada a difícil, los mobs son más fuertes y frecuentes.",
+                s -> s.setDifficulty(Difficulty.HARD, true), null);
+        // 2 (horda): pendiente
+        add(NivelColor.ROJO, 3, "Sol", "Todos los mobs no les afecta el sol.",
+                s -> NivelManager.mobsSinSol = true, s -> NivelManager.mobsSinSol = true);
+        // 4, 5, 6, 7: pendientes
+        msg(NivelColor.ROJO, 8, "EVENTO", "Exploración grupal. Asterion abrirá su portal para poder terminar la dimensión. Reunirse todos donde entre todos se decida el lugar de aparición.");
+        msg(NivelColor.ROJO, 9, "MISIÓN", "Busquen lo más resistente que tengan Y si pueden lleven respaldo. En todo el overworld, en algún lado hay una estructura con un cofre que marca un tesoro. Encuentra el tesoro para ir y desbloquear la última dimensión.");
+        msg(NivelColor.ROJO, 10, "MISIÓN", "Encuentra DOPHINE para terminar todo. Al encontrarlo deben reunirse todos en el punto de salida; si alguno no tiene el logro final no podrán acabar el server.");
     }
 
     /** Cambio que solo informa por chat. */
