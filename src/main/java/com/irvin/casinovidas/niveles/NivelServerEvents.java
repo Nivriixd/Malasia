@@ -52,6 +52,7 @@ public class NivelServerEvents {
         NivelEstructuras.limpiar();
         NivelManager.mobsSinSol = false;
         NivelManager.mobsDeDia = false;
+        NivelCanon.reset();
     }
 
     /** Cambio amarillo 11: cancela una parte de los spawns naturales de animales. */
