@@ -74,10 +74,16 @@ public final class NivelEvents {
                 // ---------- ROJO (difícil) ----------
         add(NivelColor.ROJO, 1, "Dificultad", "Dificultad aumentada a difícil, los mobs son más fuertes y frecuentes.",
                 s -> s.setDifficulty(Difficulty.HARD, true), null);
-        // 2 (horda): pendiente
+        add(NivelColor.ROJO, 2, "EVENTO", "Una horda de mobs, con mobs vanilla y nuevos. La noche parece eterna.",
+                NivelHordas::iniciarNocheEterna, NivelHordas::tick);
         add(NivelColor.ROJO, 3, "Sol", "Todos los mobs no les afecta el sol.",
                 s -> NivelManager.mobsSinSol = true, s -> NivelManager.mobsSinSol = true);
-        // 4, 5, 6, 7: pendientes
+        // 4, 7: pendientes
+        add(NivelColor.ROJO, 5, "Horda", "HORDA DE MOBS! Ahora la horda es doble.",
+                NivelHordas::oleada, null);
+        add(NivelColor.ROJO, 6, "Día", "Los mobs pueden spawnear en el día.",
+                s -> { NivelHordas.amanecer(s); NivelManager.mobsDeDia = true; },
+                s -> NivelManager.mobsDeDia = true);
         msg(NivelColor.ROJO, 8, "EVENTO", "Exploración grupal. Asterion abrirá su portal para poder terminar la dimensión. Reunirse todos donde entre todos se decida el lugar de aparición.");
         msg(NivelColor.ROJO, 9, "MISIÓN", "Busquen lo más resistente que tengan Y si pueden lleven respaldo. En todo el overworld, en algún lado hay una estructura con un cofre que marca un tesoro. Encuentra el tesoro para ir y desbloquear la última dimensión.");
         msg(NivelColor.ROJO, 10, "MISIÓN", "Encuentra DOPHINE para terminar todo. Al encontrarlo deben reunirse todos en el punto de salida; si alguno no tiene el logro final no podrán acabar el server.");
