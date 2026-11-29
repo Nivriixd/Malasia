@@ -21,6 +21,10 @@ public class ModBlocks {
             () -> new DigitizerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
                     .strength(5.0F, 6.0F).requiresCorrectToolForDrops()));
 
+    public static final DeferredHolder<Block, Block> PUERTA_SECRETA = registerBlock("puerta_secreta",
+            () -> new PuertaSecretaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICKS)
+                    .strength(-1.0F, 3600000.0F)));
+
     private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block) {
         DeferredHolder<Block, T> toReturn = BLOCKS.register(name, block);
         ModItems.ITEMS.register(name, () -> new BlockItem(toReturn.get(), new Item.Properties()));
