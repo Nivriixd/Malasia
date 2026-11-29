@@ -88,6 +88,13 @@ public class NivelServerEvents {
         p.hurt(p.damageSources().magic(), NivelCanon2.DANO_PUERTA);
     }
 
+        /** Cambio rojo 9: detecta cuando abren el primer cofre del tesoro. */
+    @SubscribeEvent
+    public void onRightClickTesoro(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getLevel().isClientSide() || e.getHand() != InteractionHand.MAIN_HAND) return;
+        if (e.getEntity() instanceof ServerPlayer p) NivelTesoro.alAbrirCofre(p, e.getPos());
+    }
+
     private static int estructuraLista(CommandSourceStack src) {
         var regs = NivelEstructurasData.get(src.getServer()).estructuras;
         if (regs.isEmpty()) {
@@ -136,6 +143,20 @@ public class NivelServerEvents {
         if (!level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) return;
 
         e.setResult(MobSpawnEvent.PositionCheck.Result.SUCCEED);
+    }
+
+    private static int tesoroInfo(CommandSourceStack src) {
+        NivelTesoroData d = NivelTesoroData.get(src.getServer());
+        if (d.etapa == 0) {
+            src.sendSuccess(() -> Component.literal("Todavía no hay cofres colocados"), false);
+            return 0;
+        }
+        BlockPos a = BlockPos.of(d.pos1);
+        BlockPos b = BlockPos.of(d.pos2);
+        src.sendSuccess(() -> Component.literal("Cofre 1 (mapa): " + a.toShortString()
+                + (d.cofre1Abierto ? " [abierto]" : "")), false);
+        src.sendSuccess(() -> Component.literal("Cofre 2 (llave): " + b.toShortString()), false);
+        return 1;
     }
     
     @SubscribeEvent
@@ -246,6 +267,9 @@ public class NivelServerEvents {
                 .then(Commands.literal("lista").executes(ctx -> baseLista(ctx.getSource())))
                 .then(Commands.literal("limpiar").executes(ctx -> baseLimpiar(ctx.getSource()))));
         root.then(Commands.literal("lista").executes(ctx -> lista(ctx.getSource())));
+
+        root.then(Commands.literal("tesoro")
+                .then(Commands.literal("info").executes(ctx -> tesoroInfo(ctx.getSource()))));
         e.getDispatcher().register(root);
     }
 
