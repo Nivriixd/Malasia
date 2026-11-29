@@ -75,11 +75,12 @@ public final class NivelEvents {
         add(NivelColor.AMARILLO, 8, "Atención!",
                 "Avistamiento en The sift {1}, {2}, {3} y en {4}.",
                 NivelEstructuras.aleatoria(
-                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "cambiar:aqui"),
-                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "cambiar:aqui"),
-                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "cambiar:aqui"),
-                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "cambiar:aqui")),
-                null);        add(NivelColor.AMARILLO, 9, "Nether", "Se cierra el nether.",
+                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "dungeons_arise:coliseum"),
+                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "ati_structures:ruined_castle"),
+                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "dungeons_arise:plague_asylum"),
+                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "dungeons_arise:typhon")),
+                null);        
+        add(NivelColor.AMARILLO, 9, "Nether", "Se cierra el nether.",
                 s -> NivelDims.cerrar(s, NivelDims.NETHER), null);
         add(NivelColor.AMARILLO, 10, "The End", "Se cierra el End.",
                 s -> NivelDims.cerrar(s, NivelDims.END), null);
