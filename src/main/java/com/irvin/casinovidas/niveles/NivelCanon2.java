@@ -52,8 +52,9 @@ public final class NivelCanon2 {
 
     /** Mobs de dimensiones de mods (The Sift, Ad Astra...). Ejemplo: "modid:nombre". */
     private static final List<String> MOBS_OTRAS_EXTRA = List.of(
-            // "modid:nombre",
-    );
+            "unique_mobs:blast_blaze", "unique_mobs:storm_blaze", "unique_mobs:wither_blaze",
+            "unique_mobs:soul_blaze", "unique_mobs:brand_blaze",
+            "unique_mobs:great_mother_ghast", "unique_mobs:delta_ghast", "unique_mobs:wither_ghast");
 
     public static volatile boolean puertasLetales = false;
 
