@@ -51,19 +51,35 @@ public final class NivelEvents {
         msg(NivelColor.AMARILLO, 1, "Mobs", "Nuevos mobs spawnean.");
         add(NivelColor.AMARILLO, 2, "Nether", "Se habilita el nether.",
                 s -> NivelDims.abrir(s, NivelDims.NETHER), null);
-        add(NivelColor.AMARILLO, 3, "Atención!",
+                add(NivelColor.AMARILLO, 3, "Atención!",
                 "Nuevo avistamiento en {1} y en {2}, averigua qué sucedió. Quién sabe qué encontrarás.",
                 NivelEstructuras.aleatoria(
-                        new NivelEstructuras.Aleatoria(NivelEstructuras.OVERWORLD, "dungeons_arise:NOMBRE"),
-                        new NivelEstructuras.Aleatoria(NivelEstructuras.OVERWORLD, "ati_structures:NOMBRE")),
+                        new NivelEstructuras.Aleatoria(NivelEstructuras.OVERWORLD, "dungeons_arise:keep_kayra"),
+                        new NivelEstructuras.Aleatoria(NivelEstructuras.OVERWORLD, "ati_structures:herobrine_stronghold")),
                 null);
-        msg(NivelColor.AMARILLO, 4, "Atención!", "Nuevo avistamiento en (coordenadas) y en (coordenadas).");
+        add(NivelColor.AMARILLO, 4, "Atención!",
+                "Nuevo avistamiento en {1} y en {2}.",
+                NivelEstructuras.aleatoria(
+                        new NivelEstructuras.Aleatoria(NivelEstructuras.OVERWORLD, "dungeons_arise:shiraz_palace"),
+                        new NivelEstructuras.Aleatoria(NivelEstructuras.OVERWORLD, "ati_structures:wither_keep")),
+                null);
         add(NivelColor.AMARILLO, 5, "The End", "Se habilita el end.",
                 s -> NivelDims.abrir(s, NivelDims.END), null);
-        msg(NivelColor.AMARILLO, 6, "Atención!", "Nuevo avistamiento en Ad Astra: The moon (coordenadas) y en Ad Astra: The Mars (coordenadas).");
+        add(NivelColor.AMARILLO, 6, "Atención!",
+                "Nuevo avistamiento en Ad Astra: The moon {1} y en Ad Astra: The Mars {2}.",
+                NivelEstructuras.aleatoria(
+                        new NivelEstructuras.Aleatoria("ad_astra:moon", "cambiar:aqui"),
+                        new NivelEstructuras.Aleatoria("ad_astra:mars", "cambiar:aqui")),
+                null);        
         msg(NivelColor.AMARILLO, 7, "CARRERAS!", "Para participar debes tener un auto, puedes comprarlo en la tienda, cuesta 40 monedas. La primera será carrera de prueba, luego la carrera real. Primer lugar: 200 monedas, Segundo lugar: 150 monedas, Tercer lugar: 100 monedas.");
-        msg(NivelColor.AMARILLO, 8, "Atención!", "Avistamiento en The sift (coordenadas), (coordenadas), (coordenadas) y en (coordenadas).");
-        add(NivelColor.AMARILLO, 9, "Nether", "Se cierra el nether.",
+        add(NivelColor.AMARILLO, 8, "Atención!",
+                "Avistamiento en The sift {1}, {2}, {3} y en {4}.",
+                NivelEstructuras.aleatoria(
+                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "cambiar:aqui"),
+                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "cambiar:aqui"),
+                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "cambiar:aqui"),
+                        new NivelEstructuras.Aleatoria("the_sift:the_sift", "cambiar:aqui")),
+                null);        add(NivelColor.AMARILLO, 9, "Nether", "Se cierra el nether.",
                 s -> NivelDims.cerrar(s, NivelDims.NETHER), null);
         add(NivelColor.AMARILLO, 10, "The End", "Se cierra el End.",
                 s -> NivelDims.cerrar(s, NivelDims.END), null);
