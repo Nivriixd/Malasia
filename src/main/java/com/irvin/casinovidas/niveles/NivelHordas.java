@@ -43,8 +43,19 @@ public final class NivelHordas {
 
     /** Mobs nuevos (de mods). Ejemplo: "modid:nombre". Puedes ver los IDs con /summon y Tab. */
     private static final List<String> MOBS_EXTRA = List.of(
-            // "modid:nombre",
-    );
+            "unique_mobs:venomous_zombie", "unique_mobs:infernal_zombie", "unique_mobs:frozen_zombie",
+            "unique_mobs:ender_zombie", "unique_mobs:wither_zombie", "unique_mobs:sprinter_zombie",
+            "unique_mobs:builder_zombie", "unique_mobs:plague_zombie", "unique_mobs:armored_zombie",
+            "unique_mobs:blossom_zombie",
+            "unique_mobs:spitting_spider", "unique_mobs:wither_spider", "unique_mobs:magma_spider",
+            "unique_mobs:ice_spider", "unique_mobs:jumping_spider", "unique_mobs:web_spinner_spider",
+            "unique_mobs:sniper_skeleton", "unique_mobs:ember_skeleton", "unique_mobs:ender_skeleton",
+            "unique_mobs:poison_skeleton", "unique_mobs:multishot_skeleton", "unique_mobs:blossom_skeleton",
+            "unique_mobs:toxic_creeper", "unique_mobs:wither_creeper", "unique_mobs:sculk_creeper",
+            "unique_mobs:magma_creeper", "unique_mobs:frost_creeper", "unique_mobs:ender_creeper",
+            "unique_mobs:lightning_creeper", "unique_mobs:burrowing_creeper", "unique_mobs:blossom_creeper",
+            "unique_mobs:assassin_enderman", "unique_mobs:enraged_enderman", "unique_mobs:blossom_enderman",
+            "unique_mobs:rageling", "unique_mobs:skitterling", "unique_mobs:obsidling", "unique_mobs:blightling");
 
     private static final Set<String> AVISADOS = new HashSet<>();
     private static int segundos = 0;
