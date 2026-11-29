@@ -197,7 +197,7 @@ public final class NivelEstructuras {
         return r;
     }
 
-    private static BlockPos elegirPunto(MinecraftServer s, ServerLevel level, RandomSource rnd) {
+    public static BlockPos elegirPunto(MinecraftServer s, ServerLevel level, RandomSource rnd) {
         BlockPos spawn = level.getSharedSpawnPos();
         List<BlockPos> refs = referencias(s);
         long minSq = (long) DIST_MIN_BASES * DIST_MIN_BASES;
