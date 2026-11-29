@@ -81,7 +81,19 @@ public final class NivelEstructuras {
 
     // ------------- ESTRUCTURAS (MODS O VANILLA) EN PUNTO ALEATORIO -------------
     /** Estructura registrada (por ejemplo "dungeons_arise:nombre") que aparece lejos de las bases. */
-    public record Aleatoria(String dim, String estructura) {}
+    public static Consumer<MinecraftServer> aleatoria(Aleatoria... items) {
+        return s -> {
+            for (Aleatoria a : items) {
+                ResourceLocation id = ResourceLocation.tryParse(a.estructura());
+                if (id == null) {
+                    avisarOps(s, "ID de estructura inválido: " + a.estructura());
+                    COORDS.add("?");
+                } else {
+                    COORDS.add(aparecerAleatoria(s, a.dim(), id));
+                }
+            }
+        };
+    }
 
     private static final class Trabajo {
         final ServerLevel level;
