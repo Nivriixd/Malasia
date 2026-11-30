@@ -71,6 +71,14 @@ public final class NivelCanon {
         return level.canSeeSky(BlockPos.containing(p.getX(), p.getEyeY(), p.getZ()));
     }
 
+        /** Quita la vida extra del cambio rojo 4. */
+    public static void quitarVida(ServerPlayer p) {
+        AttributeInstance inst = p.getAttribute(Attributes.MAX_HEALTH);
+        if (inst == null || inst.getModifier(VIDA_ID) == null) return;
+        inst.removeModifier(VIDA_ID);
+        if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+    }
+    
     private static void aplicarVida(ServerPlayer p) {
         AttributeInstance inst = p.getAttribute(Attributes.MAX_HEALTH);
         if (inst == null || inst.getModifier(VIDA_ID) != null) return;
