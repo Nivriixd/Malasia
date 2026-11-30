@@ -39,6 +39,7 @@ public final class NivelManager {
 
     /** Muestra el círculo y programa el cambio. Devuelve false si ya está activo o en camino. */
     public static boolean activate(MinecraftServer s, NivelEvents.Def d) {
+        if (NivelFinalData.get(s).fase == 3) return false;
         String key = d.key();
         if (data(s).active.contains(key)) return false;
         for (Pending p : PENDING) {
@@ -50,6 +51,7 @@ public final class NivelManager {
     }
 
     private static void apply(MinecraftServer s, NivelEvents.Def d) {
+        NivelFinal.tomarSnapshot(s);
         NivelSavedData dat = data(s);
         dat.active.add(d.key());
         dat.setDirty();
@@ -67,6 +69,10 @@ public final class NivelManager {
     }
 
     public static void tick(MinecraftServer s) {
+            if (NivelFinalData.get(s).fase == 3) {
+            PENDING.clear();
+            return;
+        }
         if (!PENDING.isEmpty()) {
             long now = s.getTickCount();
             Iterator<Pending> it = PENDING.iterator();
