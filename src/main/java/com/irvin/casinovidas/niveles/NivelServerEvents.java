@@ -64,6 +64,7 @@ public class NivelServerEvents {
         NivelManager.mobsDeDia = false;
         NivelCanon.reset();
         NivelCanon2.reset();
+        NivelTareas.reset();
     }
 
         /** Tareas de matar mobs. */
