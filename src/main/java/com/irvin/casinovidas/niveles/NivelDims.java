@@ -16,6 +16,7 @@ public final class NivelDims {
     private static final Set<String> CERRADAS_POR_DEFECTO = Set.of(SIFT, NETHER, END);
 
     public static boolean isOpen(MinecraftServer s, String dim) {
+        if (NivelFinalData.get(s).fase == 3) return true;
         Boolean st = NivelManager.data(s).dimState.get(dim);
         return st != null ? st : !CERRADAS_POR_DEFECTO.contains(dim);
     }
