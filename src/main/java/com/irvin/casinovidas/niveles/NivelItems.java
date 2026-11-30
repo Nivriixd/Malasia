@@ -25,7 +25,11 @@ public final class NivelItems {
 
     public static final DeferredHolder<Item, Item> COPA = ITEMS.register("copa",
             () -> new CopaItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
-    
+
+    /** Al tenerlo en el inventario se gana el logro de DOPHINE. */
+    public static final DeferredHolder<Item, Item> DOPHINE = ITEMS.register("dophine",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
     public static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(BLOQUEADOR_SOLAR.get());
@@ -33,6 +37,7 @@ public final class NivelItems {
             event.accept(LLAVE_SECRETA.get());
             event.accept(ModBlocks.PUERTA_SECRETA.get());
             event.accept(COPA.get());
+            event.accept(DOPHINE.get());
         }
     }
 }

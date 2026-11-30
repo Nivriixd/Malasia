@@ -16,7 +16,7 @@ public final class DophineHud {
     private DophineHud() {}
 
     private static final ResourceLocation IMAGEN =
-            ResourceLocation.fromNamespaceAndPath(CasinoVidasMod.MOD_ID, "textures/gui/dophine.png");
+            ResourceLocation.fromNamespaceAndPath(CasinoVidasMod.MOD_ID, "textures/gui/dophine_logro.png");
 
     /** Tamaño real de tu PNG en píxeles. Cámbialo si usas otra imagen. */
     private static final int TEX_W = 256;

@@ -115,8 +115,12 @@ public final class NivelFinal {
         }
     }
 
-    /** Se llama cuando alguien consigue el logro (por el ítem o por comando): imagen para todos. */
+    /** Se llama cuando alguien consigue el logro (por el ítem o por comando): imagen para todos, solo la primera vez. */
     public static void alGanarLogro(ServerPlayer p) {
+        NivelFinalData d = NivelFinalData.get(p.server);
+        if (d.imagenMostrada) return; // solo el primero que lo encuentre
+        d.imagenMostrada = true;
+        d.setDirty();
         PacketDistributor.sendToAllPlayers(new DophineImagenS2CPayload());
     }
 

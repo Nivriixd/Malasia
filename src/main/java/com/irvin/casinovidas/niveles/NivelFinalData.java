@@ -19,6 +19,9 @@ public class NivelFinalData extends SavedData {
     public long inicioMs = 0L;
     public long finMs = 0L;
 
+    /** true cuando la imagen de DOPHINE ya se mostró (solo sale con el primero que lo encuentra). */
+    public boolean imagenMostrada = false;
+
     public boolean tienePozo = false;
     public int[] pozo = new int[6];
 
@@ -43,6 +46,7 @@ public class NivelFinalData extends SavedData {
         d.fase = tag.getInt("fase");
         d.inicioMs = tag.getLong("inicioMs");
         d.finMs = tag.getLong("finMs");
+        d.imagenMostrada = tag.getBoolean("imagenMostrada");
         d.tienePozo = tag.getBoolean("tienePozo");
         int[] p = tag.getIntArray("pozo");
         if (p.length == 6) d.pozo = p;
@@ -65,6 +69,7 @@ public class NivelFinalData extends SavedData {
         tag.putInt("fase", fase);
         tag.putLong("inicioMs", inicioMs);
         tag.putLong("finMs", finMs);
+        tag.putBoolean("imagenMostrada", imagenMostrada);
         tag.putBoolean("tienePozo", tienePozo);
         tag.putIntArray("pozo", pozo);
         tag.putBoolean("snapshot", snapshot);
