@@ -186,6 +186,15 @@ public class NivelServerEvents {
         }
     }
 
+        /** Tareas de domesticar animales. */
+    @SubscribeEvent
+    public void onAnimalTame(AnimalTameEvent e) {
+        if (e.getAnimal().level().isClientSide()) return;
+        if (e.getTamer() instanceof ServerPlayer p) {
+            NivelTareas.alDomesticar(p, e.getAnimal());
+        }
+    }
+    
     /** Cambio rojo 4: más creepers eléctricos. */
     @SubscribeEvent
     public void onJoinLevel(EntityJoinLevelEvent e) {
