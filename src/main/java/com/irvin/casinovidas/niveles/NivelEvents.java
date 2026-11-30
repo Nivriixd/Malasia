@@ -90,8 +90,8 @@ public final class NivelEvents {
         add(NivelColor.AMARILLO, 6, "Atención!",
                 "Nuevo avistamiento en Ad Astra: The moon {1} y en Ad Astra: The Mars {2}.",
                 NivelEstructuras.aleatoria(
-                        new NivelEstructuras.Aleatoria("ad_astra:moon", "cambiar:aqui"),
-                        new NivelEstructuras.Aleatoria("ad_astra:mars", "cambiar:aqui")),
+                        new NivelEstructuras.Aleatoria("ad_astra:moon", "dungeons_arise:keep_kayra"),
+                        new NivelEstructuras.Aleatoria("ad_astra:mars", "dungeons_arise:plague_asylum")),
                 null);        
         msg(NivelColor.AMARILLO, 7, "CARRERAS!", "Para participar debes tener un auto, puedes comprarlo en la tienda, cuesta 40 monedas. La primera será carrera de prueba, luego la carrera real. Primer lugar: 200 monedas, Segundo lugar: 150 monedas, Tercer lugar: 100 monedas.");
         add(NivelColor.AMARILLO, 8, "Atención!",
