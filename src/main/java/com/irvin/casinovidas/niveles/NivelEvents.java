@@ -105,7 +105,8 @@ public final class NivelEvents {
         add(NivelColor.AMARILLO, 10, "The End", "Se cierra el End.",
                 s -> NivelDims.cerrar(s, NivelDims.END), null);
         msg(NivelColor.AMARILLO, 11, "Animales", "Los animales empiezan a ser escasos.");
-        msg(NivelColor.AMARILLO, 12, "TAREA ESPECIAL!", "Encuentra un loro/perico y domestícalo para obtener tu recompensa. (100 monedas).");
+        tarea(NivelColor.AMARILLO, 12, "TAREA ESPECIAL!", "Encuentra un loro/perico y domestícalo",
+                NivelTareas.Meta.domesticar("minecraft:parrot", 1), 100);
         msg(NivelColor.AMARILLO, 13, "Aviso!", "Hoy no hay tarea, solo una misión. Están a punto de dar el último paso para acabar el server. Buena suerte con lo que hay allá adentro.");
 
                 // ---------- ROJO (difícil) ----------
