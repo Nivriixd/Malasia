@@ -62,6 +62,15 @@ public class NivelServerEvents {
         NivelCanon2.reset();
     }
 
+        /** Tareas de matar mobs. */
+    @SubscribeEvent
+    public void onMobKilled(LivingDeathEvent e) {
+        if (e.getEntity().level().isClientSide()) return;
+        if (e.getSource().getEntity() instanceof ServerPlayer p) {
+            NivelTareas.alMatar(p, e.getEntity());
+        }
+    }
+    
     /** Cambio amarillo 11: cancela una parte de los spawns naturales de animales. */
     private static final float ANIMALES_CANCELADOS = 0.75f; // 0.75 = 3 de cada 4 animales no aparecen
 
@@ -272,6 +281,19 @@ public class NivelServerEvents {
                 .then(Commands.literal("limpiar").executes(ctx -> baseLimpiar(ctx.getSource()))));
         root.then(Commands.literal("lista").executes(ctx -> lista(ctx.getSource())));
 
+        root.then(Commands.literal("tarea")
+                .then(Commands.literal("completar")
+                        .then(Commands.argument("jugador", EntityArgument.player())
+                                .then(Commands.argument("tarea", StringArgumentType.word())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(NivelTareas.claves(), b))
+                                        .executes(ctx -> tareaCompletar(ctx.getSource(),
+                                                EntityArgument.getPlayer(ctx, "jugador"),
+                                                StringArgumentType.getString(ctx, "tarea")))))));
+
+        // /tareas lo puede usar cualquier jugador
+        e.getDispatcher().register(Commands.literal("tareas")
+                .executes(ctx -> tareasJugador(ctx.getSource())));
+        
         root.then(Commands.literal("tesoro")
                 .then(Commands.literal("info").executes(ctx -> tesoroInfo(ctx.getSource()))));
         e.getDispatcher().register(root);
@@ -289,6 +311,33 @@ public class NivelServerEvents {
         }
     }
 
+        private static int tareaCompletar(CommandSourceStack src, ServerPlayer p, String key) {
+        int r = NivelTareas.completarManual(src.getServer(), p, key);
+        switch (r) {
+            case 1 -> src.sendSuccess(() -> Component.literal("Tarea " + key + " completada para " + p.getName().getString()), true);
+            case -1 -> src.sendFailure(Component.literal("Ese jugador ya completó esa tarea"));
+            case -2 -> src.sendFailure(Component.literal("Ese cambio todavía no está activo"));
+            default -> src.sendFailure(Component.literal("No existe la tarea " + key));
+        }
+        return r == 1 ? 1 : 0;
+    }
+
+    private static int tareasJugador(CommandSourceStack src) throws CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        Set<String> activos = NivelManager.active(src.getServer());
+        int n = 0;
+        for (String key : NivelTareas.claves()) {
+            if (!activos.contains(key)) continue;
+            NivelTareas.Tarea t = NivelTareas.get(key);
+            String progreso = NivelTareas.progreso(src.getServer(), p, t);
+            src.sendSuccess(() -> Component.literal("- " + t.resumen() + ": " + progreso
+                    + " (" + t.monedas() + " monedas)"), false);
+            n++;
+        }
+        if (n == 0) src.sendSuccess(() -> Component.literal("No hay tareas activas"), false);
+        return n;
+    }
+    
     private static int run(CommandSourceStack src, NivelEvents.Def d) {
         if (!NivelManager.activate(src.getServer(), d)) {
             src.sendFailure(Component.literal("Ese cambio ya está activo o en camino"));
