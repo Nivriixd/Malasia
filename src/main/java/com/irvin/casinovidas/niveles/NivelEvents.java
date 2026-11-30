@@ -16,34 +16,54 @@ public final class NivelEvents {
         public String key() { return color.id + "_" + numero; }
     }
 
+        /** Cambio de tipo tarea: aviso en el chat + tarea individual con recompensa en monedas. */
+    private static void tarea(NivelColor c, int n, String titulo, String resumen,
+                              NivelTareas.Meta meta, long monedas) {
+        String key = c.id + "_" + n;
+        NivelTareas.registrar(new NivelTareas.Tarea(key, meta, monedas, resumen));
+
+        String extra = meta.tipo() == NivelTareas.Tipo.MANUAL ? "" : " (se acreditan solas en tu balance)";
+        ALL.add(new Def(c, n, titulo, resumen + ". Recompensa: " + monedas + " monedas" + extra + ".",
+                s -> NivelTareas.iniciar(s, key), s -> NivelTareas.tick(s, key)));
+    }
+
     public static final List<Def> ALL = new ArrayList<>();
 
     static {
         // ---------- VERDE (fácil) ----------
-        msg(NivelColor.VERDE, 1, "Tarea del día", "Consigue 6 diamantes y reclama tu recompensa.");
+        tarea(NivelColor.VERDE, 1, "Tarea del día", "Consigue 6 diamantes",
+                NivelTareas.Meta.item("minecraft:diamond", 6), 12);        
         msg(NivelColor.VERDE, 2, "Recomendación", "Construye tu base para protegerte y recolectar recursos.");
-        msg(NivelColor.VERDE, 3, "Tarea del día", "Consigue 3 bloques de hierro para reclamar tu recompensa.");
+        tarea(NivelColor.VERDE, 3, "Tarea del día", "Consigue 3 bloques de hierro",
+                NivelTareas.Meta.item("minecraft:iron_block", 3), 30);        
         msg(NivelColor.VERDE, 4, "¡DÍA LIBRE!", "El día de hoy será libre, puedes terminar tu casa, crear tu propio automóvil, sigue recolectando recursos, etc. Suerte.");
         msg(NivelColor.VERDE, 5, "Recordatorio", "Puedes poner la música que quieras, dónde quieras y cuándo quieras.");
         msg(NivelColor.VERDE, 6, "Aviso", "La tienda ha actualizado su contenido.");
         msg(NivelColor.VERDE, 7, "DÍA LIBRE", "Puedes explorar el espacio, jugar minijuegos, mejorar o terminar la base.");
-        msg(NivelColor.VERDE, 8, "Tarea del día", "Mata 12 mobs y recibe tu recompensa.");
+        tarea(NivelColor.VERDE, 8, "Tarea del día", "Mata 12 mobs",
+                NivelTareas.Meta.matar(12), 20);        
         msg(NivelColor.VERDE, 9, "Recordatorio", "Puedes decorar tu casa en modo navidad. Nuevas decoraciones para navidad, diseñadas para la creatividad (puede servir de algo para más adelante)...");
         msg(NivelColor.VERDE, 10, "Recordatorio", "Puedes crear tu \"televisor\" para ver YouTube y otras páginas web.");
-        msg(NivelColor.VERDE, 11, "Tarea del día", "Mata 20 mobs y consigue tu recompensa.");
+        tarea(NivelColor.VERDE, 11, "Tarea del día", "Mata 20 mobs",
+                NivelTareas.Meta.matar(20), 25);
         msg(NivelColor.VERDE, 12, "Casino habilitado", "Se habilita el casino, puedes convertir tus monedas en digital o mantenerlas en físico para usar las máquinas.");
         msg(NivelColor.VERDE, 13, "DÍA LIBRE", "Puedes reformar tu base, crear tus propios peluches, practicar en la pista de carreras, etc.");
-        msg(NivelColor.VERDE, 14, "Tarea del día", "Consigue 2 stacks de hueso y reclama tu recompensa.");
+        tarea(NivelColor.VERDE, 14, "Tarea del día", "Consigue 2 stacks de hueso",
+                NivelTareas.Meta.item("minecraft:bone", 128), 20);        
         add(NivelColor.VERDE, 15, "Dimensión abierta", "Ya puedes visitar la dimensión \"The sift\".",
                 s -> NivelDims.abrir(s, NivelDims.SIFT), null);
-        msg(NivelColor.VERDE, 16, "Tarea del día", "Consigue 2 bloques de diamante y reclama tu recompensa.");
+        tarea(NivelColor.VERDE, 16, "Tarea del día", "Consigue 2 bloques de diamante",
+                NivelTareas.Meta.item("minecraft:diamond_block", 2), 40);
         msg(NivelColor.VERDE, 17, "Aviso", "La tienda se ha actualizado, puede que lo necesites.");
-        msg(NivelColor.VERDE, 18, "Tarea del día", "Consigue 3 bloques de esmeralda y reclama tu recompensa.");
+        tarea(NivelColor.VERDE, 18, "Tarea del día", "Consigue 3 bloques de esmeralda",
+                NivelTareas.Meta.item("minecraft:emerald_block", 3), 50);
         msg(NivelColor.VERDE, 19, "Aviso", "La tienda ha bajado los precios! Con un 50% de descuento todos los ítems disponibles.");
-        msg(NivelColor.VERDE, 20, "Tarea del día", "Califica las construcciones de los demás y recoge tu recompensa.");
+        tarea(NivelColor.VERDE, 20, "Tarea del día", "Califica las construcciones de los demás",
+                NivelTareas.Meta.manual(), 10);
         add(NivelColor.VERDE, 21, "Buff", "Les cae un buff de fuerza a todos los jugadores, que se puede activar y desactivar cuando ellos quieran, con una sola tecla (G por defecto).",
                 s -> {}, NivelFuerza::tick);
-        msg(NivelColor.VERDE, 22, "Tarea del día", "Mata 1 mob y recibe tu recompensa.");
+        tarea(NivelColor.VERDE, 22, "Tarea del día", "Mata 1 mob",
+                NivelTareas.Meta.matar(1), 100);
         msg(NivelColor.VERDE, 23, "Día libre", "El nether se logró abrir de nuevo, pero está raro...");
         msg(NivelColor.VERDE, 24, "¡Aviso!", "El creador (Nivriixd) quiere tomar una foto grupal por ser posiblemente el último día. Reunirse todos en el Spawn.");
 
