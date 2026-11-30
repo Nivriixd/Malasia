@@ -66,6 +66,8 @@ public final class NivelEvents {
                 NivelTareas.Meta.matar(1), 100);
         msg(NivelColor.VERDE, 23, "Día libre", "El nether se logró abrir de nuevo, pero está raro...");
         msg(NivelColor.VERDE, 24, "¡Aviso!", "El creador (Nivriixd) quiere tomar una foto grupal por ser posiblemente el último día. Reunirse todos en el Spawn.");
+        tarea(NivelColor.VERDE, 25, "Tarea del día", "Pica 100 bloques",
+                NivelTareas.Meta.minar(100), 20);
 
                 // ---------- AMARILLO (medio) ----------
         msg(NivelColor.AMARILLO, 1, "Mobs", "Nuevos mobs spawnean.");
@@ -108,6 +110,8 @@ public final class NivelEvents {
         tarea(NivelColor.AMARILLO, 12, "TAREA ESPECIAL!", "Encuentra un loro/perico y domestícalo",
                 NivelTareas.Meta.domesticar("minecraft:parrot", 1), 100);
         msg(NivelColor.AMARILLO, 13, "Aviso!", "Hoy no hay tarea, solo una misión. Están a punto de dar el último paso para acabar el server. Buena suerte con lo que hay allá adentro.");
+        tarea(NivelColor.AMARILLO, 14, "Tarea del día", "Mata 30 mobs",
+                NivelTareas.Meta.matar(30), 40);
 
                 // ---------- ROJO (difícil) ----------
         add(NivelColor.ROJO, 1, "Dificultad", "Dificultad aumentada a difícil, los mobs son más fuertes y frecuentes.",
