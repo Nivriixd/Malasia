@@ -143,7 +143,9 @@ public final class NivelEvents {
         add(NivelColor.ROJO, 9, "MISIÓN",
                 "Busquen lo más resistente que tengan Y si pueden lleven respaldo. En todo el overworld, en algún lado hay una estructura con un cofre que marca un tesoro. Encuentra el tesoro para ir y desbloquear la última dimensión.",
                 NivelTesoro::colocar, NivelTesoro::tick);        
-        msg(NivelColor.ROJO, 10, "MISIÓN", "Encuentra DOPHINE para terminar todo. Al encontrarlo deben reunirse todos en el punto de salida; si alguno no tiene el logro final no podrán acabar el server.");
+        add(NivelColor.ROJO, 10, "MISIÓN",
+                "Encuentra DOPHINE para terminar todo. Al encontrarlo deben reunirse todos en el punto de salida; si alguno no tiene el logro final no podrán acabar el server.",
+                s -> {}, null);
     }
 
     /** Cambio que solo informa por chat. */
