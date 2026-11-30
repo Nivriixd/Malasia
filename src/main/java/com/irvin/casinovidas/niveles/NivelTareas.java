@@ -5,6 +5,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -29,12 +35,13 @@ public final class NivelTareas {
     /** true: solo cuentan los mobs hostiles; false: cualquier mob. */
     private static final boolean SOLO_HOSTILES = true;
 
-    public enum Tipo { ITEM, MATAR, DOMESTICAR, MANUAL }
+    public enum Tipo { ITEM, MATAR, DOMESTICAR, MINAR, MANUAL }
 
     public record Meta(Tipo tipo, String item, int cantidad) {
         public static Meta item(String id, int cantidad) { return new Meta(Tipo.ITEM, id, cantidad); }
         public static Meta matar(int cantidad) { return new Meta(Tipo.MATAR, "", cantidad); }
         public static Meta domesticar(String entidad, int cantidad) { return new Meta(Tipo.DOMESTICAR, entidad, cantidad); }
+        public static Meta minar(int cantidad) { return new Meta(Tipo.MINAR, "", cantidad); }
         public static Meta manual() { return new Meta(Tipo.MANUAL, "", 0); }
     }
 
@@ -110,6 +117,51 @@ public final class NivelTareas {
         }
     }
 
+    // ------------------------ MINAR ------------------------
+    private static final int MAX_COLOCADOS = 4096;
+    private static final Set<Long> COLOCADOS = new LinkedHashSet<>();
+
+    /** Recuerda los bloques puestos por jugadores, para que no cuenten al romperlos. */
+    public static void alColocar(BlockPos pos) {
+        COLOCADOS.add(pos.asLong());
+        if (COLOCADOS.size() > MAX_COLOCADOS) {
+            Iterator<Long> it = COLOCADOS.iterator();
+            it.next();
+            it.remove();
+        }
+    }
+
+    public static void reset() {
+        COLOCADOS.clear();
+    }
+
+    /** Se llama cuando un jugador rompe un bloque. */
+    public static void alMinar(ServerPlayer p, BlockPos pos, BlockState estado) {
+        if (COLOCADOS.remove(pos.asLong())) return; // lo puso un jugador: no cuenta
+        if (p.isCreative() || p.isSpectator()) return;
+        if (!p.getMainHandItem().is(ItemTags.PICKAXES)) return;
+        if (!estado.is(BlockTags.MINEABLE_WITH_PICKAXE)) return;
+
+        MinecraftServer s = p.server;
+        Set<String> activos = NivelManager.active(s);
+        NivelTareasData d = NivelTareasData.get(s);
+
+        for (Tarea t : TAREAS.values()) {
+            if (t.meta().tipo() != Tipo.MINAR || !activos.contains(t.key())) continue;
+            if (d.hechas.computeIfAbsent(t.key(), k -> new HashSet<>()).contains(p.getUUID())) continue;
+
+            Map<UUID, Integer> valor = d.valor.computeIfAbsent(t.key(), k -> new HashMap<>());
+            int n = valor.merge(p.getUUID(), 1, Integer::sum);
+            d.setDirty();
+
+            if (n >= t.meta().cantidad()) {
+                completar(s, p, t);
+            } else if (n % 10 == 0) {
+                p.displayClientMessage(Component.literal("Tarea: " + n + "/" + t.meta().cantidad() + " bloques"), true);
+            }
+        }
+    }
+
     /** Se llama cuando un jugador domestica un animal. */
     public static void alDomesticar(ServerPlayer p, LivingEntity animal) {
         if (p.isCreative() || p.isSpectator()) return;
@@ -167,7 +219,7 @@ public final class NivelTareas {
 
         Map<UUID, Integer> valor = d.valor.getOrDefault(t.key(), Map.of());
         int meta = t.meta().cantidad();
-        if (t.meta().tipo() == Tipo.MATAR || t.meta().tipo() == Tipo.DOMESTICAR) {
+        if (t.meta().tipo() == Tipo.MATAR || t.meta().tipo() == Tipo.DOMESTICAR || t.meta().tipo() == Tipo.MINAR) {
             Item item = item(t.meta().item());
             int actual = item == null ? 0 : p.getInventory().countItem(item);
             int base = valor.getOrDefault(id, actual);
