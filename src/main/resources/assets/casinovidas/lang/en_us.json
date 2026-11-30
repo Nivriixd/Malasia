@@ -29,4 +29,7 @@
   "item.casinovidas.bloqueador_solar": "Sunscreen",
   "block.casinovidas.puerta_secreta": "Secret Door",
   "item.casinovidas.llave_secreta": "Secret Key",
+  "advancement.casinovidas.dophine.title": "You found DOPHINE",
+  "advancement.casinovidas.dophine.description": "Gather everyone at the well to finish the server",
+  "item.casinovidas.copa": "Trophy",
 }
