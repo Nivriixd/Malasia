@@ -29,11 +29,12 @@ public final class NivelTareas {
     /** true: solo cuentan los mobs hostiles; false: cualquier mob. */
     private static final boolean SOLO_HOSTILES = true;
 
-    public enum Tipo { ITEM, MATAR, MANUAL }
+    public enum Tipo { ITEM, MATAR, DOMESTICAR, MANUAL }
 
     public record Meta(Tipo tipo, String item, int cantidad) {
         public static Meta item(String id, int cantidad) { return new Meta(Tipo.ITEM, id, cantidad); }
         public static Meta matar(int cantidad) { return new Meta(Tipo.MATAR, "", cantidad); }
+        public static Meta domesticar(String entidad, int cantidad) { return new Meta(Tipo.DOMESTICAR, entidad, cantidad); }
         public static Meta manual() { return new Meta(Tipo.MANUAL, "", 0); }
     }
 
@@ -109,6 +110,32 @@ public final class NivelTareas {
         }
     }
 
+    /** Se llama cuando un jugador domestica un animal. */
+    public static void alDomesticar(ServerPlayer p, LivingEntity animal) {
+        if (p.isCreative() || p.isSpectator()) return;
+
+        MinecraftServer s = p.server;
+        String tipo = BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType()).toString();
+        Set<String> activos = NivelManager.active(s);
+        NivelTareasData d = NivelTareasData.get(s);
+
+        for (Tarea t : TAREAS.values()) {
+            if (t.meta().tipo() != Tipo.DOMESTICAR || !activos.contains(t.key())) continue;
+            if (!t.meta().item().equals(tipo)) continue;
+            if (d.hechas.computeIfAbsent(t.key(), k -> new HashSet<>()).contains(p.getUUID())) continue;
+
+            Map<UUID, Integer> valor = d.valor.computeIfAbsent(t.key(), k -> new HashMap<>());
+            int n = valor.merge(p.getUUID(), 1, Integer::sum);
+            d.setDirty();
+
+            if (n >= t.meta().cantidad()) {
+                completar(s, p, t);
+            } else {
+                p.displayClientMessage(Component.literal("Tarea: " + n + "/" + t.meta().cantidad()), true);
+            }
+        }
+    }
+
     private static void completar(MinecraftServer s, ServerPlayer p, Tarea t) {
         NivelTareasData d = NivelTareasData.get(s);
         d.hechas.computeIfAbsent(t.key(), k -> new HashSet<>()).add(p.getUUID());
@@ -140,7 +167,7 @@ public final class NivelTareas {
 
         Map<UUID, Integer> valor = d.valor.getOrDefault(t.key(), Map.of());
         int meta = t.meta().cantidad();
-        if (t.meta().tipo() == Tipo.ITEM) {
+        if (t.meta().tipo() == Tipo.MATAR || t.meta().tipo() == Tipo.DOMESTICAR) {
             Item item = item(t.meta().item());
             int actual = item == null ? 0 : p.getInventory().countItem(item);
             int base = valor.getOrDefault(id, actual);
