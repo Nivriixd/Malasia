@@ -12,6 +12,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.minecraft.network.chat.Component;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -26,7 +28,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
@@ -54,6 +55,7 @@ public class NivelServerEvents {
     public void onTick(ServerTickEvent.Post e) {
         NivelManager.tick(e.getServer());
         NivelEstructuras.tick(e.getServer());
+        NivelFinal.tick(e.getServer());
     }
 
     @SubscribeEvent
@@ -125,6 +127,22 @@ public class NivelServerEvents {
                     + " en " + c.getX() + ", " + c.getY() + ", " + c.getZ()), false);
         }
         return regs.size();
+    }
+
+    /** Final: reaparecer tras los créditos. */
+    @SubscribeEvent
+    public void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && e.isEndConquered()) {
+            NivelFinal.alReaparecer(p);
+        }
+    }
+
+    /** Final: entrar al servidor durante la cuenta regresiva o después del cierre. */
+    @SubscribeEvent
+    public void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) {
+            NivelFinal.alEntrar(p);
+        }
     }
 
     private static int estructuraBorrar(CommandSourceStack src, int id) {
@@ -325,6 +343,26 @@ public class NivelServerEvents {
         // /tareas lo puede usar cualquier jugador
         e.getDispatcher().register(Commands.literal("tareas")
                 .executes(ctx -> tareasJugador(ctx.getSource())));
+
+        root.then(Commands.literal("final")
+                .then(Commands.literal("pozo")
+                        .then(Commands.argument("desde", BlockPosArgument.blockPos())
+                                .then(Commands.argument("hasta", BlockPosArgument.blockPos())
+                                        .executes(ctx -> finalPozo(ctx.getSource(),
+                                                BlockPosArgument.getBlockPos(ctx, "desde"),
+                                                BlockPosArgument.getBlockPos(ctx, "hasta"))))))
+                .then(Commands.literal("estado").executes(ctx -> finalEstado(ctx.getSource())))
+                .then(Commands.literal("logro")
+                        .then(Commands.argument("jugador", EntityArgument.player())
+                                .executes(ctx -> finalLogro(ctx.getSource(), EntityArgument.getPlayer(ctx, "jugador")))))
+                .then(Commands.literal("iniciar").executes(ctx -> {
+                    NivelFinal.iniciarCreditos(ctx.getSource().getServer());
+                    return 1;
+                }))
+                .then(Commands.literal("fin").executes(ctx -> {
+                    NivelFinal.terminar(ctx.getSource().getServer());
+                    return 1;
+                })));
         
         root.then(Commands.literal("tesoro")
                 .then(Commands.literal("info").executes(ctx -> tesoroInfo(ctx.getSource()))));
@@ -354,6 +392,40 @@ public class NivelServerEvents {
         return r == 1 ? 1 : 0;
     }
 
+    private static int finalPozo(CommandSourceStack src, BlockPos a, BlockPos b) {
+        NivelFinalData d = NivelFinalData.get(src.getServer());
+        d.pozo = new int[]{
+                Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()), Math.min(a.getZ(), b.getZ()),
+                Math.max(a.getX(), b.getX()), Math.max(a.getY(), b.getY()), Math.max(a.getZ(), b.getZ())};
+        d.tienePozo = true;
+        d.setDirty();
+        src.sendSuccess(() -> Component.literal("Zona del pozo guardada"), true);
+        return 1;
+    }
+
+    private static int finalEstado(CommandSourceStack src) {
+        NivelFinalData d = NivelFinalData.get(src.getServer());
+        int con = 0;
+        int total = 0;
+        for (ServerPlayer p : src.getServer().getPlayerList().getPlayers()) {
+            if (p.isSpectator() || p.isCreative()) continue;
+            total++;
+            if (NivelFinal.tieneLogro(p)) con++;
+        }
+        String texto = "Fase " + d.fase + " (0 misión, 1 créditos, 2 cuenta regresiva, 3 terminado)"
+                + " | pozo: " + (d.tienePozo ? "definido" : "SIN DEFINIR")
+                + " | con logro: " + con + "/" + total
+                + (d.fase == 2 ? " | restan " + Math.max(0, d.finMs - System.currentTimeMillis()) / 1000 + " s" : "");
+        src.sendSuccess(() -> Component.literal(texto), false);
+        return 1;
+    }
+
+    private static int finalLogro(CommandSourceStack src, ServerPlayer p) {
+        NivelFinal.darLogro(p);
+        src.sendSuccess(() -> Component.literal("Logro dado a " + p.getName().getString()), true);
+        return 1;
+    }
+    
     private static int tareasJugador(CommandSourceStack src) throws CommandSyntaxException {
         ServerPlayer p = src.getPlayerOrException();
         Set<String> activos = NivelManager.active(src.getServer());
