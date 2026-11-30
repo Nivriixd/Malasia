@@ -18,6 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.level.block.DoorBlock;
+import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
