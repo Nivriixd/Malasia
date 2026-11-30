@@ -22,6 +22,9 @@ public final class NivelItems {
 
     public static final DeferredHolder<Item, Item> LLAVE_SECRETA = ITEMS.register("llave_secreta",
             () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
+    public static final DeferredHolder<Item, Item> COPA = ITEMS.register("copa",
+            () -> new CopaItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     
     public static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
@@ -29,6 +32,7 @@ public final class NivelItems {
             event.accept(PASTILLA.get());
             event.accept(LLAVE_SECRETA.get());
             event.accept(ModBlocks.PUERTA_SECRETA.get());
+            event.accept(COPA.get());
         }
     }
 }
