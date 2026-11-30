@@ -175,6 +175,24 @@ public class NivelServerEvents {
         src.sendSuccess(() -> Component.literal("Cofre 2 (llave): " + b.toShortString()), false);
         return 1;
     }
+
+    /** Tareas de picar bloques. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onBlockBreak(BlockEvent.BreakEvent e) {
+        if (e.getLevel().isClientSide()) return;
+        if (e.getPlayer() instanceof ServerPlayer p) {
+            NivelTareas.alMinar(p, e.getPos(), e.getState());
+        }
+    }
+
+    /** Recuerda los bloques que ponen los jugadores. */
+    @SubscribeEvent
+    public void onBlockPlace(BlockEvent.EntityPlaceEvent e) {
+        if (e.getLevel().isClientSide()) return;
+        if (e.getEntity() instanceof Player) {
+            NivelTareas.alColocar(e.getPos());
+        }
+    }
     
     @SubscribeEvent
     public void onEntityTick(EntityTickEvent.Post e) {
