@@ -19,14 +19,14 @@ public final class DophineHud {
             ResourceLocation.fromNamespaceAndPath(CasinoVidasMod.MOD_ID, "textures/gui/dophine_logro.png");
 
     /** Tamaño real de tu PNG en píxeles. Cámbialo si usas otra imagen. */
-    private static final int TEX_W = 256;
-    private static final int TEX_H = 256;
+    private static final int TEX_W = 1672;
+    private static final int TEX_H = 941;
 
-    private static final int FADE_IN_MS = 400;
-    private static final int HOLD_MS = 4000;   // tiempo completamente visible
-    private static final int FADE_OUT_MS = 800;
+    private static final int FADE_IN_MS = 1000;
+    private static final int HOLD_MS = 5000;   // tiempo completamente visible
+    private static final int FADE_OUT_MS = 1800;
     /** Alto máximo de la imagen como fracción del alto de la pantalla. */
-    private static final float MAX_ALTO = 0.6f;
+    private static final float MAX_ALTO = 0.7f;
 
     @SubscribeEvent
     public static void onRegister(RegisterGuiLayersEvent event) {
