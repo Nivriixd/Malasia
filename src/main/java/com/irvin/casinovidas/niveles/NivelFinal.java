@@ -88,6 +88,20 @@ public final class NivelFinal {
             return;
         }
         p.getAdvancements().award(h, CRITERIO);
+        // Por si el evento del logro no llega: la imagen sale igual (solo una vez, controla alGanarLogro)
+        if (tieneLogro(p)) alGanarLogro(p);
+    }
+
+    /** Prueba: muestra la imagen a todos sin importar si ya salió. */
+    public static void mostrarImagen(MinecraftServer s) {
+        PacketDistributor.sendToAllPlayers(new DophineImagenS2CPayload());
+    }
+
+    /** Prueba: permite que la imagen vuelva a salir con el próximo que consiga el logro. */
+    public static void reiniciarImagen(MinecraftServer s) {
+        NivelFinalData d = NivelFinalData.get(s);
+        d.imagenMostrada = false;
+        d.setDirty();
     }
 
     private static boolean tieneItemDophine(ServerPlayer p, Item item) {
@@ -135,7 +149,7 @@ public final class NivelFinal {
         }
 
         for (ServerPlayer p : requeridos) {
-            if (p.level().dimension() != Level.OVERWORLD) continue;
+            if (!p.level().dimension().location().toString().equals(d.pozoDim)) continue;
             if (!zona.contains(p.getX(), p.getY(), p.getZ())) continue;
 
             List<String> faltan = new ArrayList<>();

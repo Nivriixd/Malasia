@@ -365,6 +365,16 @@ public class NivelServerEvents {
                 .then(Commands.literal("logro")
                         .then(Commands.argument("jugador", EntityArgument.player())
                                 .executes(ctx -> finalLogro(ctx.getSource(), EntityArgument.getPlayer(ctx, "jugador")))))
+                .then(Commands.literal("imagen")
+                        .executes(ctx -> {
+                            NivelFinal.mostrarImagen(ctx.getSource().getServer());
+                            return 1;
+                        })
+                        .then(Commands.literal("reiniciar").executes(ctx -> {
+                            NivelFinal.reiniciarImagen(ctx.getSource().getServer());
+                            ctx.getSource().sendSuccess(() -> Component.literal("La imagen de DOPHINE volverá a salir con el próximo logro"), true);
+                            return 1;
+                        })))
                 .then(Commands.literal("iniciar").executes(ctx -> {
                     NivelFinal.iniciarCreditos(ctx.getSource().getServer());
                     return 1;
@@ -407,9 +417,11 @@ public class NivelServerEvents {
         d.pozo = new int[]{
                 Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()), Math.min(a.getZ(), b.getZ()),
                 Math.max(a.getX(), b.getX()), Math.max(a.getY(), b.getY()), Math.max(a.getZ(), b.getZ())};
+        d.pozoDim = src.getLevel().dimension().location().toString();
         d.tienePozo = true;
         d.setDirty();
-        src.sendSuccess(() -> Component.literal("Zona del pozo guardada"), true);
+        String dimTxt = d.pozoDim;
+        src.sendSuccess(() -> Component.literal("Zona del pozo guardada en " + dimTxt), true);
         return 1;
     }
 

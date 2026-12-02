@@ -24,6 +24,8 @@ public class NivelFinalData extends SavedData {
 
     public boolean tienePozo = false;
     public int[] pozo = new int[6];
+    /** Dimensión donde está el pozo (la del jugador que ejecutó el comando). */
+    public String pozoDim = "minecraft:overworld";
 
     /** Valores originales, guardados al activar el primer cambio. */
     public boolean snapshot = false;
@@ -48,6 +50,7 @@ public class NivelFinalData extends SavedData {
         d.finMs = tag.getLong("finMs");
         d.imagenMostrada = tag.getBoolean("imagenMostrada");
         d.tienePozo = tag.getBoolean("tienePozo");
+        if (tag.contains("pozoDim")) d.pozoDim = tag.getString("pozoDim");
         int[] p = tag.getIntArray("pozo");
         if (p.length == 6) d.pozo = p;
         d.snapshot = tag.getBoolean("snapshot");
@@ -71,6 +74,7 @@ public class NivelFinalData extends SavedData {
         tag.putLong("finMs", finMs);
         tag.putBoolean("imagenMostrada", imagenMostrada);
         tag.putBoolean("tienePozo", tienePozo);
+        tag.putString("pozoDim", pozoDim);
         tag.putIntArray("pozo", pozo);
         tag.putBoolean("snapshot", snapshot);
         tag.putInt("dificultadOriginal", dificultadOriginal);
