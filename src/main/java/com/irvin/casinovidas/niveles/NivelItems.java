@@ -15,7 +15,7 @@ public final class NivelItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CasinoVidasMod.MOD_ID);
 
     public static final DeferredHolder<Item, Item> BLOQUEADOR_SOLAR = ITEMS.register("bloqueador_solar",
-            () -> new BloqueadorSolarItem(new Item.Properties().stacksTo(16)));
+            () -> new BloqueadorSolarItem(new Item.Properties().durability(5)));
 
     public static final DeferredHolder<Item, Item> PASTILLA = ITEMS.register("pastilla",
             () -> new PastillaItem(new Item.Properties().stacksTo(64)));

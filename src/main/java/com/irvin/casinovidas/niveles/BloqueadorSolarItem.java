@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
-/** Se bebe y da protección contra el sol (cambio rojo 4). */
+/** Se aplica y da protección contra el sol (cambio rojo 4). Cada aplicación gasta 1 de durabilidad. */
 public class BloqueadorSolarItem extends Item {
 
     public BloqueadorSolarItem(Properties props) {
@@ -30,7 +30,7 @@ public class BloqueadorSolarItem extends Item {
 
     @Override
     public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.DRINK;
+        return UseAnim.BRUSH;
     }
 
     @Override
@@ -42,10 +42,8 @@ public class BloqueadorSolarItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide && entity instanceof ServerPlayer sp) {
             NivelCanon.aplicarBloqueador(sp);
-            level.playSound(null, sp.blockPosition(), SoundEvents.HONEY_DRINK, SoundSource.PLAYERS, 1.0f, 1.0f);
-            if (!sp.getAbilities().instabuild) {
-                stack.shrink(1);
-            }
+            level.playSound(null, sp.blockPosition(), SoundEvents.HONEYCOMB_WAX_ON, SoundSource.PLAYERS, 1.0f, 1.0f);
+            stack.hurtAndBreak(1, sp, LivingEntity.getSlotForHand(sp.getUsedItemHand()));
         }
         return stack;
     }

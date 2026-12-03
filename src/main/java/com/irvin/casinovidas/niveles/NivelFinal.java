@@ -308,6 +308,8 @@ public final class NivelFinal {
     private static void limpiarTodo(MinecraftServer s, NivelFinalData d) {
         NivelSavedData ns = NivelManager.data(s);
         ns.active.clear();
+        ns.hordaRondas = 0;
+        ns.hordaTerminada = false;
         ns.dimState.clear();
         ns.fuerzaOff.clear();
         ns.setDirty();

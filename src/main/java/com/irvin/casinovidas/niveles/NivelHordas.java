@@ -24,22 +24,23 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-/** Cambios rojos 2, 5 y 6: noche eterna, hordas y fin de la noche. */
+/** Cambios rojos 2, 5 y 6: noche, hordas por rondas y amanecer. */
 public final class NivelHordas {
     private NivelHordas() {}
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
     // ------------------------- AJUSTES -------------------------
-    private static final int INTERVALO_OLEADA_S = 90;     // segundos entre oleadas
+    private static final int INTERVALO_OLEADA_S = 90;     // segundos entre rondas
+    private static final int MAX_RONDAS = 5;              // rondas antes de que amanezca
     private static final int MOBS_POR_JUGADOR = 8;        // se duplica con el cambio rojo 5
     private static final int LIMITE_MOBS_CERCA = 60;      // si ya hay tantos monstruos cerca del jugador, no salen más
     private static final double PROB_EXTRA = 0.4;         // probabilidad de que un mob salga de MOBS_EXTRA
-    private static final boolean HORDA_TERMINA_CON_DIA = true;
 
     private static final List<String> MOBS_VANILLA = List.of(
             "minecraft:zombie", "minecraft:zombie", "minecraft:skeleton",
-            "minecraft:spider", "minecraft:creeper");
+            "minecraft:spider", "minecraft:creeper",
+            "minecraft:witch", "minecraft:vindicator");
 
     /** Mobs nuevos (de mods). Ejemplo: "modid:nombre". Puedes ver los IDs con /summon y Tab. */
     private static final List<String> MOBS_EXTRA = List.of(
@@ -62,46 +63,87 @@ public final class NivelHordas {
 
     // ----------------------- CAMBIO ROJO 2 -----------------------
     public static void iniciarNocheEterna(MinecraftServer s) {
+        nuevaHorda(s);
+    }
+
+    // ----------------------- CAMBIO ROJO 5 -----------------------
+    /** Horda doble: empieza otra tanda de rondas (o una sola oleada si no hubo cambio rojo 2). */
+    public static void iniciarHordaDoble(MinecraftServer s) {
+        Set<String> a = NivelManager.active(s);
+        if (a.contains("rojo_2") && !a.contains("rojo_6")) nuevaHorda(s);
+        else oleada(s);
+    }
+
+    private static void nuevaHorda(MinecraftServer s) {
+        NivelSavedData d = NivelManager.data(s);
+        d.hordaRondas = 0;
+        d.hordaTerminada = false;
+        d.setDirty();
+        segundos = 0;
+
         s.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, s);
-        s.overworld().setDayTime(18000L); // medianoche
-        oleada(s);
+        ServerLevel o = s.overworld();
+        long t = o.getDayTime();
+        o.setDayTime(t - (t % 24000L) + 18000L); // medianoche
+        ronda(s);
     }
 
     /** Cada segundo mientras el cambio rojo 2 está activo. */
     public static void tick(MinecraftServer s) {
-        Set<String> a = NivelManager.active(s);
-        boolean dia = a.contains("rojo_6");
+        NivelSavedData d = NivelManager.data(s);
+        if (d.hordaTerminada || NivelManager.active(s).contains("rojo_6")) return;
 
-        // Mantiene la noche congelada hasta que llegue el cambio 6
-        if (!dia) {
-            GameRules.BooleanValue rule = s.getGameRules().getRule(GameRules.RULE_DAYLIGHT);
-            if (rule.get()) rule.set(false, s);
-        }
+        // Mantiene la noche congelada hasta que acaben las rondas
+        GameRules.BooleanValue rule = s.getGameRules().getRule(GameRules.RULE_DAYLIGHT);
+        if (rule.get()) rule.set(false, s);
 
-        if (dia && HORDA_TERMINA_CON_DIA) return;
+        if (++segundos < INTERVALO_OLEADA_S) return;
+        segundos = 0;
 
-        segundos++;
-        if (segundos % INTERVALO_OLEADA_S == 0) oleada(s);
+        if (d.hordaRondas < MAX_RONDAS) ronda(s);
+        else terminarHorda(s);
     }
 
-    // ----------------------- CAMBIO ROJO 6 -----------------------
+    /** Lanza una ronda; solo cuenta si había algún jugador que la recibiera. */
+    private static void ronda(MinecraftServer s) {
+        if (!oleada(s)) return;
+        NivelSavedData d = NivelManager.data(s);
+        d.hordaRondas++;
+        d.setDirty();
+        s.getPlayerList().broadcastSystemMessage(
+                Component.literal("Ronda " + d.hordaRondas + "/" + MAX_RONDAS).withStyle(ChatFormatting.RED), false);
+    }
+
+    private static void terminarHorda(MinecraftServer s) {
+        amanecer(s);
+        s.getPlayerList().broadcastSystemMessage(
+                Component.literal("La horda terminó. Amanece...").withStyle(ChatFormatting.YELLOW), false);
+    }
+
+    // ----------------------- CAMBIO ROJO 6 / AMANECER -----------------------
     public static void amanecer(MinecraftServer s) {
         s.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(true, s);
-        if (NivelManager.active(s).contains("rojo_2")) {
+        NivelSavedData d = NivelManager.data(s);
+        if (NivelManager.active(s).contains("rojo_2") && !d.hordaTerminada) {
             ServerLevel o = s.overworld();
             long t = o.getDayTime();
             o.setDayTime(t - (t % 24000L) + 24000L); // salta a la mañana siguiente
+            d.hordaTerminada = true;
+            d.setDirty();
         }
     }
 
     // ------------------------- OLEADAS -------------------------
-    public static void oleada(MinecraftServer s) {
+    /** Devuelve true si la oleada alcanzó al menos a un jugador del overworld. */
+    private static boolean oleada(MinecraftServer s) {
         ServerLevel level = s.overworld();
         int mult = NivelManager.active(s).contains("rojo_5") ? 2 : 1;
         RandomSource rnd = level.getRandom();
+        boolean hubo = false;
 
         for (ServerPlayer p : level.players()) {
             if (p.isSpectator() || !p.isAlive()) continue;
+            hubo = true;
 
             AABB zona = p.getBoundingBox().inflate(64);
             if (level.getEntitiesOfClass(Monster.class, zona).size() >= LIMITE_MOBS_CERCA) continue;
@@ -110,6 +152,7 @@ public final class NivelHordas {
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
             for (int i = 0; i < MOBS_POR_JUGADOR * mult; i++) spawnUno(level, p, rnd, elegirTipo(rnd), true);
         }
+        return hubo;
     }
 
     public static void spawnUno(ServerLevel level, ServerPlayer p, RandomSource rnd, EntityType<?> type, boolean perseguir) {

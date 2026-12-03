@@ -64,7 +64,7 @@ public final class NivelManager {
                s.getPlayerList().broadcastSystemMessage(
                 Component.literal(d.titulo())
                         .withStyle(d.color().fmt, ChatFormatting.BOLD)
-                        .append(Component.literal("\n" + d.descripcion()).withStyle(ChatFormatting.WHITE)),
+                        .append(Component.literal("\n" + desc).withStyle(ChatFormatting.WHITE)),
                 false);
     }
 

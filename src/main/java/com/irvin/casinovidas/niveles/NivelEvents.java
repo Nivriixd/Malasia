@@ -66,8 +66,6 @@ public final class NivelEvents {
                 NivelTareas.Meta.matar(1), 100);
         msg(NivelColor.VERDE, 23, "Día libre", "El nether se logró abrir de nuevo, pero está raro...");
         msg(NivelColor.VERDE, 24, "¡Aviso!", "El creador (Nivriixd) quiere tomar una foto grupal por ser posiblemente el último día. Reunirse todos en el Spawn.");
-        tarea(NivelColor.VERDE, 25, "Tarea del día", "Pica 100 bloques",
-                NivelTareas.Meta.minar(100), 20);
 
                 // ---------- AMARILLO (medio) ----------
         msg(NivelColor.AMARILLO, 1, "Mobs", "Nuevos mobs spawnean.");
@@ -116,7 +114,7 @@ public final class NivelEvents {
                 // ---------- ROJO (difícil) ----------
         add(NivelColor.ROJO, 1, "Dificultad", "Dificultad aumentada a difícil, los mobs son más fuertes y frecuentes.",
                 s -> s.setDifficulty(Difficulty.HARD, true), null);
-        add(NivelColor.ROJO, 2, "EVENTO", "Una horda de mobs, con mobs vanilla y nuevos. La noche parece eterna.",
+        add(NivelColor.ROJO, 2, "EVENTO", "Una horda de mobs, con mobs vanilla y nuevos. La noche parece eterna... sobrevive 5 rondas.",
                 NivelHordas::iniciarNocheEterna, NivelHordas::tick);
         add(NivelColor.ROJO, 3, "Sol", "Todos los mobs no les afecta el sol.",
                 s -> NivelManager.mobsSinSol = true, s -> NivelManager.mobsSinSol = true);
@@ -127,7 +125,7 @@ public final class NivelEvents {
                         + "Aumenta la vida de los jugadores.",
                 NivelCanon::activarCambio4, NivelCanon::tick4);
         add(NivelColor.ROJO, 5, "Horda", "HORDA DE MOBS! Ahora la horda es doble.",
-                NivelHordas::oleada, null);
+                NivelHordas::iniciarHordaDoble, null);
         add(NivelColor.ROJO, 6, "Día", "Los mobs pueden spawnear en el día.",
                 s -> { NivelHordas.amanecer(s); NivelManager.mobsDeDia = true; },
                 s -> NivelManager.mobsDeDia = true);

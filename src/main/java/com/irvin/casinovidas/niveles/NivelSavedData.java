@@ -21,6 +21,10 @@ public class NivelSavedData extends SavedData {
     /** Estado de las dimensiones que un cambio abrió o cerró (true = abierta). */
     public final Map<String, Boolean> dimState = new HashMap<>();
 
+    /** Rondas de horda ya lanzadas y si la horda ya terminó. */
+    public int hordaRondas = 0;
+    public boolean hordaTerminada = false;
+
     public static SavedData.Factory<NivelSavedData> factory() {
         return new SavedData.Factory<>(NivelSavedData::new, NivelSavedData::load, null);
     }
@@ -39,6 +43,8 @@ public class NivelSavedData extends SavedData {
 
         CompoundTag dims = tag.getCompound("dimState");
         for (String k : dims.getAllKeys()) d.dimState.put(k, dims.getBoolean(k));
+        d.hordaRondas = tag.getInt("hordaRondas");
+        d.hordaTerminada = tag.getBoolean("hordaTerminada");
         return d;
     }
 
@@ -55,6 +61,8 @@ public class NivelSavedData extends SavedData {
         CompoundTag dims = new CompoundTag();
         for (Map.Entry<String, Boolean> e : dimState.entrySet()) dims.putBoolean(e.getKey(), e.getValue());
         tag.put("dimState", dims);
+        tag.putInt("hordaRondas", hordaRondas);
+        tag.putBoolean("hordaTerminada", hordaTerminada);
         return tag;
     }
 }

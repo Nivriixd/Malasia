@@ -6,9 +6,6 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.minecraft.commands.Commands;
-import net.minecraft.world.entity.player.Player;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.minecraft.network.chat.Component;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -76,7 +73,6 @@ public class NivelServerEvents {
         NivelManager.mobsDeDia = false;
         NivelCanon.reset();
         NivelCanon2.reset();
-        NivelTareas.reset();
     }
 
         /** Tareas de matar mobs. */
@@ -205,24 +201,6 @@ public class NivelServerEvents {
         return 1;
     }
 
-    /** Tareas de picar bloques. */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onBlockBreak(BlockEvent.BreakEvent e) {
-        if (e.getLevel().isClientSide()) return;
-        if (e.getPlayer() instanceof ServerPlayer p) {
-            NivelTareas.alMinar(p, e.getPos(), e.getState());
-        }
-    }
-
-    /** Recuerda los bloques que ponen los jugadores. */
-    @SubscribeEvent
-    public void onBlockPlace(BlockEvent.EntityPlaceEvent e) {
-        if (e.getLevel().isClientSide()) return;
-        if (e.getEntity() instanceof Player) {
-            NivelTareas.alColocar(e.getPos());
-        }
-    }
-    
     @SubscribeEvent
     public void onEntityTick(EntityTickEvent.Post e) {
         if (!NivelManager.mobsSinSol) return;
