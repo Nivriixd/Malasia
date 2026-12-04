@@ -41,6 +41,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
@@ -54,6 +55,7 @@ public class NivelServerEvents {
         NivelManager.tick(e.getServer());
         NivelEstructuras.tick(e.getServer());
         NivelFinal.tick(e.getServer());
+        NivelAsterion.tick(e.getServer());
     }
 
     /** Al ganar el logro de DOPHINE, todos ven la imagen. */
@@ -165,26 +167,33 @@ public class NivelServerEvents {
         return 1;
     }
 
-    /** Cambio rojo 6: los monstruos también pueden aparecer de día. */
+    /**
+     * Cambio rojo 6: los monstruos también pueden aparecer de día.
+     * Se usa SpawnPlacementCheck (la regla de oscuridad de vanilla se evalúa ahí; PositionCheck llega demasiado tarde).
+     * Solo actúa con el cambio activo, de día, en el overworld y cuando vanilla ya dijo que NO.
+     * De noche y antes de activar el cambio no se toca nada.
+     */
     @SubscribeEvent
-    public void onSpawnCheck(MobSpawnEvent.PositionCheck e) {
+    public void onSpawnPlacement(MobSpawnEvent.SpawnPlacementCheck e) {
         if (!NivelManager.mobsDeDia) return;
         if (e.getSpawnType() != MobSpawnType.NATURAL) return;
-
-        Mob mob = e.getEntity();
-        if (mob.getType().getCategory() != MobCategory.MONSTER) return;
+        if (e.getEntityType().getCategory() != MobCategory.MONSTER) return;
+        if (e.getResult() != MobSpawnEvent.SpawnPlacementCheck.Result.DEFAULT) return; // otro mod ya decidió
+        if (e.getDefaultResult()) return; // vanilla ya lo permite (cuevas, noche...)
 
         ServerLevelAccessor level = e.getLevel();
+        ServerLevel sl = level.getLevel();
+        if (sl.dimension() != Level.OVERWORLD) return;
         if (level.getDifficulty() == Difficulty.PEACEFUL) return;
-        if (!level.getLevel().isDay()) return;
+        if (!sl.isDay()) return;
 
-        BlockPos pos = mob.blockPosition();
+        BlockPos pos = e.getPos();
         if (level.getBrightness(LightLayer.BLOCK, pos) > 7) return;
 
         BlockPos below = pos.below();
         if (!level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)) return;
 
-        e.setResult(MobSpawnEvent.PositionCheck.Result.SUCCEED);
+        e.setResult(MobSpawnEvent.SpawnPlacementCheck.Result.SUCCEED);
     }
 
     private static int tesoroInfo(CommandSourceStack src) {
