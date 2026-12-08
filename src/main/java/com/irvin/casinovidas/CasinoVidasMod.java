@@ -7,6 +7,8 @@ import com.irvin.casinovidas.slotmachine.block.ModItems;
 import com.irvin.casinovidas.slotmachine.currency.CoinEvents;
 import com.irvin.casinovidas.slotmachine.currency.CoinItems;
 import com.irvin.casinovidas.slotmachine.currency.CoinLootModifier;
+import com.irvin.casinovidas.tienda.TiendaEvents;
+import com.irvin.casinovidas.tienda.TiendaRegistry;
 import com.irvin.casinovidas.vidas.VidasItems;
 import com.irvin.casinovidas.niveles.NivelItems;
 import com.irvin.casinovidas.vidas.server.ServerEvents;
@@ -32,6 +34,8 @@ public class CasinoVidasMod {
         NeoForge.EVENT_BUS.register(new NivelServerEvents());
 
         CoinItems.init();
+        TiendaRegistry.init(modBus);
+        NeoForge.EVENT_BUS.register(new TiendaEvents());
         CoinLootModifier.SERIALIZERS.register(modBus);
         ModItems.register(modBus);
         ModBlocks.register(modBus);
@@ -45,6 +49,9 @@ public class CasinoVidasMod {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModBlocks.DIGITIZER.get());
             event.accept(CoinItems.COIN.get());
+        }
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(TiendaRegistry.SPAWN_EGG.get());
         }
     }
 }

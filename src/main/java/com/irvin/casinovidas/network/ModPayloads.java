@@ -5,6 +5,8 @@ import com.irvin.casinovidas.vidas.network.SyncLivesPayload;
 import com.irvin.casinovidas.niveles.FuerzaToggleC2SPayload;
 import com.irvin.casinovidas.niveles.NivelCirculoPayload;
 import com.irvin.casinovidas.niveles.DophineImagenS2CPayload;
+import com.irvin.casinovidas.tienda.TiendaAbrirS2CPayload;
+import com.irvin.casinovidas.tienda.TiendaComprarC2SPayload;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -25,5 +27,8 @@ public final class ModPayloads {
         registrar.playToClient(DophineImagenS2CPayload.TYPE, DophineImagenS2CPayload.STREAM_CODEC, DophineImagenS2CPayload::handle);
 
         registrar.playToClient(BalanceS2CPayload.TYPE, BalanceS2CPayload.STREAM_CODEC, BalanceS2CPayload::handle);
+
+        registrar.playToClient(TiendaAbrirS2CPayload.TYPE, TiendaAbrirS2CPayload.STREAM_CODEC, TiendaAbrirS2CPayload::handle);
+        registrar.playToServer(TiendaComprarC2SPayload.TYPE, TiendaComprarC2SPayload.STREAM_CODEC, TiendaComprarC2SPayload::handle);
     }
 }
