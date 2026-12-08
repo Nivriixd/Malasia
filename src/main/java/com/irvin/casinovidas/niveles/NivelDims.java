@@ -11,9 +11,10 @@ public final class NivelDims {
     public static final String NETHER = "minecraft:the_nether";
     public static final String END = "minecraft:the_end";
     public static final String SIFT = "the_sift:the_sift";
+    public static final String LABYRINTH = "asterion:labyrinth";
 
     /** Dimensiones que empiezan cerradas hasta que un cambio las abra. */
-    private static final Set<String> CERRADAS_POR_DEFECTO = Set.of(SIFT, NETHER, END);
+    private static final Set<String> CERRADAS_POR_DEFECTO = Set.of(SIFT, NETHER, END, LABYRINTH);
 
     public static boolean isOpen(MinecraftServer s, String dim) {
         if (NivelFinalData.get(s).fase == 3) return true;

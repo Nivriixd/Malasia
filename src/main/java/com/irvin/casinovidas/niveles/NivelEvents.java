@@ -137,7 +137,8 @@ public final class NivelEvents {
                         + "Mirar el sol da casi instakill.\n\n"
                         + "Aparición aleatoria de un rayo a cualquier jugador.",
                 NivelCanon2::tick7, NivelCanon2::tick7);
-        msg(NivelColor.ROJO, 8, "EVENTO", "Exploración grupal. Asterion abrirá su portal para poder terminar la dimensión. Reunirse todos donde entre todos se decida el lugar de aparición.");
+        add(NivelColor.ROJO, 8, "EVENTO", "Exploración grupal. Asterion abrirá su portal para poder terminar la dimensión. Reunirse todos donde entre todos se decida el lugar de aparición.",
+                s -> NivelDims.abrir(s, NivelDims.LABYRINTH), null);
         add(NivelColor.ROJO, 9, "MISIÓN",
                 "Busquen lo más resistente que tengan Y si pueden lleven respaldo. En todo el overworld, en algún lado hay una estructura con un cofre que marca un tesoro. Encuentra el tesoro para ir y desbloquear la última dimensión.",
                 NivelTesoro::colocar, NivelTesoro::tick);        
