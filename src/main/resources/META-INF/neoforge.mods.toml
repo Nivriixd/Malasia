@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "immersivescreens"
+version = "0.5.4"
+displayName = "Immersive Screens"
+authors = "Vitral"
+logoFile = "assets/immersivescreens/icon.png"
+description = '''
+Themed, animated screens: Halloween, Hologram, Winter (Christmas), Space and Retro Arcade. Inventory, chests, crafting, furnaces, enchanting, anvil, title, pause, options, loading and HUD. Items always keep their real colours. Client-side only.
+'''
+
+[[mixins]]
+config = "immersivescreens.mixins.json"
+
+[[dependencies.immersivescreens]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.immersivescreens]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "CLIENT"

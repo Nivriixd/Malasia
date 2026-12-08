@@ -1,0 +1,30 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "dev.vitral.immersivescreens.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"AbstractButtonMixin",
+		"AbstractContainerScreenMixin",
+		"AbstractFurnaceScreenMixin",
+		"AbstractWidgetMixin",
+		"EnchantmentScreenMixin",
+		"GuiGraphicsMixin",
+		"GuiMixin",
+		"LoadingOverlayMixin",
+		"LogoRendererMixin",
+		"MouseHandlerAccessor",
+		"MusicManagerMixin",
+		"PicturesMixin",
+		"ScreenMixin",
+		"SpriteLoaderMixin",
+		"TextureImageMixin",
+		"TitleScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
