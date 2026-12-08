@@ -33,5 +33,18 @@
   "advancement.casinovidas.dophine.description": "Gather everyone at the well to finish the server",
   "item.casinovidas.dophine": "DOPHINE",
   "item.casinovidas.copa": "Trophy",
-  "slots.gui.invalid_bet": "Invalid bet"
+  "slots.gui.invalid_bet": "Invalid bet",
+  "entity.casinovidas.tienda_npc": "Shopkeeper",
+  "item.casinovidas.tienda_npc_spawn_egg": "Shopkeeper Spawn Egg",
+  "gui.casinovidas.tienda.comprar": "Buy",
+  "gui.casinovidas.tienda.saldo": "Digital balance: %s",
+  "gui.casinovidas.tienda.fisicas": "Physical coins: %s",
+  "gui.casinovidas.tienda.pagina": "Page %s/%s",
+  "gui.casinovidas.tienda.solo_digital": "Digital balance only",
+  "gui.casinovidas.tienda.solo_fisica": "Physical coins only",
+  "message.casinovidas.tienda.comprado": "You bought %s x %s",
+  "message.casinovidas.tienda.sin_fondos": "Not enough coins or materials",
+  "message.casinovidas.tienda.lejos": "You are too far from the shopkeeper",
+  "message.casinovidas.tienda.no_existe": "Shop '%s' does not exist in the config",
+  "message.casinovidas.tienda.vacia": "This shop has no offers"
 }

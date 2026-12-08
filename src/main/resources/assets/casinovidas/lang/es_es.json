@@ -33,5 +33,18 @@
   "advancement.casinovidas.dophine.title": "Encontraste a DOPHINE",
   "advancement.casinovidas.dophine.description": "Reúnanse todos en el pozo para terminar el server",
   "item.casinovidas.dophine": "DOPHINE",
-  "item.casinovidas.copa": "Copa"
+  "item.casinovidas.copa": "Copa",
+  "entity.casinovidas.tienda_npc": "Vendedor",
+  "item.casinovidas.tienda_npc_spawn_egg": "Huevo generador de Vendedor",
+  "gui.casinovidas.tienda.comprar": "Comprar",
+  "gui.casinovidas.tienda.saldo": "Saldo digital: %s",
+  "gui.casinovidas.tienda.fisicas": "Monedas físicas: %s",
+  "gui.casinovidas.tienda.pagina": "Página %s/%s",
+  "gui.casinovidas.tienda.solo_digital": "Solo saldo digital",
+  "gui.casinovidas.tienda.solo_fisica": "Solo monedas físicas",
+  "message.casinovidas.tienda.comprado": "Compraste %s x %s",
+  "message.casinovidas.tienda.sin_fondos": "No tienes suficientes monedas o materiales",
+  "message.casinovidas.tienda.lejos": "Estás muy lejos del vendedor",
+  "message.casinovidas.tienda.no_existe": "La tienda '%s' no existe en la configuración",
+  "message.casinovidas.tienda.vacia": "Esta tienda no tiene ofertas"
 }
