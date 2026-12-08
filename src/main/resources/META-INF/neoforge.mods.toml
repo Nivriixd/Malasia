@@ -23,3 +23,10 @@ type="required"
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="asterion"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
