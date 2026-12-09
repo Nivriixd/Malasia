@@ -1,0 +1,121 @@
+[
+  {
+    "section": "Nivriixd PRESENTS",
+    "disciplines": [
+      {
+        "discipline": "DSA-FIO",
+        "titles": [
+          {
+            "title": "A WORLD BUILT TOGETHER",
+            "names": [
+              "Nivriixd"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "CREATED BY",
+    "disciplines": [
+      {
+        "discipline": "Organización",
+        "titles": [
+          {
+            "title": "Creador del evento",
+            "names": [
+              "Nivriixd"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "WORLD DESIGN & DEVELOPMENT",
+    "disciplines": [
+      {
+        "discipline": "Estudio",
+        "titles": [
+          {
+            "title": "Diseño y desarrollo",
+            "names": [
+              "Phoenix Studios"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "SURVIVORS",
+    "disciplines": [
+      {
+        "discipline": "Jugadores",
+        "titles": [
+          {
+            "title": "Sobrevivientes",
+            "names": [
+              "Daniel",
+              "Mario",
+              "Mauricio",
+              "Yariv",
+              "Urias",
+              "Aramis",
+              "Gaby",
+              "Malena"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "SPECIAL THANKS",
+    "disciplines": [
+      {
+        "discipline": "Gracias",
+        "titles": [
+          {
+            "title": "A todos los que jugaron el server",
+            "names": [
+              "♥"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "DEDICATED TO",
+    "disciplines": [
+      {
+        "discipline": "Dedicatoria",
+        "titles": [
+          {
+            "title": "Los momentos que hicieron que valiera la pena",
+            "names": [
+              "explorar este mundo."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "THE WORLD MAY END.",
+    "disciplines": [
+      {
+        "discipline": "THE MEMORIES WON'T.",
+        "titles": [
+          {
+            "title": "THANK YOU FOR PLAYING.",
+            "names": [
+              "DSA-FIO"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
