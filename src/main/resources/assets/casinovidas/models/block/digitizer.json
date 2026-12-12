@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "casinovidas:block/digitizer_side",
+    "front": "casinovidas:block/digitizer_front",
+    "side": "casinovidas:block/digitizer_side"
+  }
+}
